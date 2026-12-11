@@ -4,12 +4,12 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class DistanceCalculator {
     private static final List<String> ORDER = Arrays.asList("r", "o", "y", "g", "b", "v");
+    private static final List<String> BEST_ORDER = Arrays.asList("r", "v", "b", "g", "y", "o");
     private List<String> splitInputPath;
 
     public DistanceCalculator(String filename) {
@@ -32,7 +32,7 @@ public class DistanceCalculator {
             }
 
             // separate file content into a list of characters
-            splitInputPath = List.of(fileLines.split(""));
+            splitInputPath = Arrays.stream(fileLines.split("")).collect(Collectors.toList());
 
 
         } catch (FileNotFoundException e) {
@@ -71,5 +71,9 @@ public class DistanceCalculator {
             distanceBetweenFlags = ORDER.size() + distanceBetweenFlags;
         }
         return distanceBetweenFlags;
+    }
+
+    public void sortByFlag() {
+        splitInputPath.sort(Comparator.comparingInt(BEST_ORDER::indexOf));
     }
 }
